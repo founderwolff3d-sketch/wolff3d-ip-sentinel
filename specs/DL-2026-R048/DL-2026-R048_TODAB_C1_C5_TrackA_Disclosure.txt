@@ -1,0 +1,85 @@
+DEFENSIVE PRIOR-ART DISCLOSURE AND ENGINEERING DESIGN SPECIFICATION
+
+# Package Reference: DL-2026-R048 | Project: TODAB-C1-C5
+
+## Header and Metadata
+
+- Package Identifier: DL-2026-R048
+- Document Identifier: ENG-SPEC-TODAB-C1-C5-REV-A
+- Publication / Execution Date: 2026-12-16
+- Technical Classification: Track A Defensive Prior-Art Publication (Statutory Defensive Disclosure under 35 U.S.C. 102(a)(1) / EPC Art. 54)
+- Author / Assignee: Wolff3D Open Engineering Archive (ip.wolff3d.com)
+- Encoding Standard: Strict 7-bit Printable US-ASCII (0x20-0x7E)
+- Governing Standards: ISO 14644-1 Class 5 Cleanroom; ANSI/ESD S20.20-2021; ASME Y14.5-2018; MIL-C-26074 / ASTM B733; AMS 4078; AMS 5643; ASTM A967
+
+| Specification Metadata Key | Attribute Record Data | Governing Parameter Details |
+| :--- | :--- | :--- |
+| Project Code | TODAB-C1-C5 | Five-Stage Benchtop Thermo-Optical Die Alignment and Bonding Rig |
+| Datum Grid Standard | 25.00 x 25.00 mm Pitch Grid | Vented blind M6x1.0 tapped holes + DIA 6 H7 dowel bores (m6 pins) on 300 x 300 x 25 mm datum baseplate |
+| Peak Process Temperature | 200 degC Wafer Heater Plane | Circular DIA 90 x 15 mm 75W25Cu heater disk; baseplate rise dT = 2.220 degC (< 5.0 degC limit) |
+| Peak Bonding Load Case | LC2: 500 N Z + 80 N XY + 8.0 N*m | Stage deflection <= 2.0 um per module; 99.7% 2D lateral closed-loop residual = 0.5319 um |
+| Dynamic Settle & Modal | LC4: fn1 > 250 Hz, ts < 50 ms | Portal gantry fn1 = 522.8 Hz; sealed CLD-B settling ts = 2.95-10.10 ms to +/- 0.10 um band |
+| Environmental & ESD | ISO 14644 Class 5 / < 1.0 Ohm | Zero unvented cavities, zero Helicoils, zero anodized ground faces, 0.130-0.300 Ohm continuity |
+
+# PART 1: TECHNICAL FIELD & SYSTEM PROBLEM STATEMENT
+
+## 1.1 Technical Field
+This disclosure relates to precision semiconductor packaging and optical assembly equipment, specifically a modular five-stage (Stages C1 through C5) benchtop thermo-optical die alignment and thermo-compression/die-attachment bonding rig engineered for ISO 14644 Class 5 cleanroom operation and subtractive CNC / Wire-EDM fabrication.
+
+## 1.2 Problem Statement & Prior-Art Limitations
+Benchtop and automated thermo-optical die bonders operating at 175-200 degC heater temperatures suffer from five coupled mechanical, optical, and cleanroom failure modes in conventional designs:
+1. Thermal Conduction & dCTE Fastener Failure: Straight metallic standoffs with continuous hot-to-cold stainless steel through-bolts conduct excessive heat into the aluminum optical datum baseplate (> 5.0 degC rise) and lose clamp preload or yield under differential thermal expansion (dCTE) between 20 degC and 200 degC.
+2. Convective Optical Plume Drift: Unbaffled 200 degC heater stages generate buoyant laminar air plumes across the coaxial 110 mm working-distance (WD) vision path, inducing Edlen refractive-index beam steering (~1.80 um apparent lateral shift) that corrupts sub-micron die-to-substrate fiducial alignment.
+3. Cantilever Bending & Ring-Down Settling: Overhanging Z-axis pick-and-place cantilevers deflect > 6.5 um under a 500 N bonding reaction and ring down for > 90 ms in bare low-damping aluminum (zeta = 0.003), while conventional elastomer dampers outgas or break < 1.0 Ohm ESD grounding.
+4. Flexure Scrub Rocking & Wire-EDM Recast Fatigue: Compact tip-tilt-Z flexure heads with vertically offset folded decks rock laterally under 80 N scrubbing shear, while unremoved Wire-EDM recast layers contain micro-cracks that halve endurance strength at > 10^7 cycles.
+5. Cleanroom Particulate & ENP Tolerance Traps: Unvented blind tapped holes create virtual leaks, Helicoil wire inserts shed particles, anodized aluminum breaks ANSI/ESD S20.20 continuity, and uncompensated electroless nickel plating (ENP) thickness undersizes DIA 6 H7 precision dowel bores.
+
+# PART 2: FIVE-STAGE MODULAR ARCHITECTURE & ENABLING SPECIFICATIONS (C1-C5)
+
+## 2.1 Stage C1: Triangular Iso-Grid Datum Baseplate (W3D-C1-001)
+- Geometry & Material: Monolithic Al 7075-T651 (AMS 4078) stress-relieved plate, 300.0 x 300.0 x 25.0 mm envelope, 29 equilateral triangular iso-grid pockets (pitch p = 50.0 mm, rib thickness tr = 11.0 mm, floor thickness tf = 5.0 mm >= 0.8 mm, pocket depth pd = 20.0 mm, internal fillet radius R = 3.5 mm >= 3.0 mm), CAD mass 5.6964 kg.
+- Datum Reference Frame & Venting: 25.0 x 25.0 mm pitch grid with 36x blind M6x1.0 tapped holes and 4x DIA 6 H7 dowel bores (Datums B and C at 200.00 mm span; FLATNESS 0.005 | A; TRUE POSITION DIA 0.010 | A | B | C). Every blind hole includes a DIA 1.5 mm cleanroom through-vent channel; zero Helicoil inserts are used.
+- Surface Finish & Metrology Offsets: Bare high-phosphorus ENP (0.015 +/- 0.002 mm/surface per MIL-C-26074 / ASTM B733). Pre-plate CNC DIA 6 H7 bore = 6.0300-6.0420 mm (nominal 6.0360 mm) -> post-plate 6.000-6.012 mm; Datum A pre-plate offset = -0.0150 mm followed by post-ENP precision lapping/grinding; 4x bare-ENP corner ESD pads yield 0.180 Ohm (< 1.0 Ohm).
+- Verified 3D FEA (CalculiX C3D10): LC2 (500 N Z + 80 N XY) deflection = 1.294 um (LC1+LC2 = 1.413 um <= 2.0 um), fn1 = 1642.3 Hz, LC3 peak dT = 1.643 degC.
+
+## 2.2 Stage C2: Preloaded Hybrid Crossed-Roller XY Fine-Adjust Slide (WOLFF3D_C2_CONCEPT_B)
+- Geometry & Material: 160.0 x 160.0 x 22.0 mm XY fine-adjust stage on Stage C1 25.0 x 25.0 mm grid (125 x 125 mm outer bolt pattern; moving carriage CAD mass 0.5421 kg; total assembly 1.3703 kg). Uses Al 7075-T651 triangular iso-grid plates (R = 3.2 mm pockets, floor = 1.6 mm) with a monolithic nested middle carriage plate to minimize stack height and Abbe lever arm (65 mm).
+- Hybrid Bearing & Drive Train: Hardened AISI 440C V-groove inserts aligned at S = 100.0 mm (4 x 25.0 mm grid, directly beneath Stage C4's 100 mm mounting ring) with milled 0.7-0.8 mm deep R = 3.0 mm roller clearance troughs; 48x Grade 5 Si3N4 ceramic cylindrical crossed rollers (D = 4.0 mm, L = 4.5 mm, line contact Hertzian stress p0 = 689.97 MPa < 950 MPa = 0.5 * Sy_440C) lubricated with trace PFPE Krytox GPL 205/225 grease (ISO 14644 Class 5 micro-slip PV = 0.01084 MPa*m/s <= 0.05 MPa*m/s); 50 N/um cleanroom differential micrometer (5.0 mm stroke, 0.05 um resolution) + 150 N anti-backlash preload + non-contact 5-10 nm optical linear glass-scale encoder.
+- Cleanroom, ENP & ESD: 10/10 blind M6/H7 holes cross-vented with DIA 1.5 mm thru-vents; DIA 6 H7 pre-plate CNC bore = 6.0345-6.0375 mm -> post-plate 6.0005-6.0115 mm; 22.000 mm stack pre-plate = 21.9700 mm; 2x parallel Ti/Cu-Ni flexible shunts bypass the Si3N4 rollers to maintain 0.300 Ohm (< 1.0 Ohm) ESD continuity; 6x cleanroom PTFE/FEP umbilical loops (drag hysteresis <= 0.025 N -> 1.1 nm error).
+- Verified 3D FEA (CalculiX C3D10): LC2 DeflZ = 0.7903 um, DeflLat = 1.9672 um (1.7555 datum + 0.2117 Abbe <= 2.0 um), LC4 fn1 = 267.45 Hz (15.29 kg stack) and 528.21 Hz (3.20 kg C4 payload).
+
+## 2.3 Stage C3: Closed-Loop Twin-Pillar Portal Gantry Bridge with Sealed CLD (WOLFF3D_C3_CONCEPT_C)
+- Geometry & Material: Symmetric twin-pillar A-frame portal gantry bridge machined from Al 7075-T651 (4-piece modular CNC architecture W3D-C3-101..104, structural mass 9.979 kg), bolted on Stage C1 X = +/-125 mm and +/-100 mm, Y = -75..+75 mm grid (20x cross-vented blind M6 + 4x DIA 6 H7 dowels), maintaining exact 17.000 mm clearance around Stage C2 and 3.000 mm radial bore clearance (4.243 mm 3D clearance) around the WD = 110 mm optical FOV cone (R = 12..24 mm). Bridge box cross-section h = 75.0 mm, wall t = 8.0 mm, R >= 3.5 mm fillets, floor >= 4.0 mm, central Z-carriage at (0, 0), decoupled camera wing at R_offset = 45.0 mm.
+- Sealed Cleanroom Constrained-Layer Damping (CLD-B): 0.127 mm low-outgassing 3M ISD 112 / F9460PC acrylic viscoelastic layer (ASTM E595 TML 0.85% < 1.0%, CVCM < 0.1%) bonded inside 0.75 mm recessed bridge/pillar pockets under 0.50 mm bare-ENP Al 7075-T651 constraining skins, perimeter-sealed with cleanroom Kapton/PTFE edge tape. Four pairs of dual Ti/Cu-Ni ESD bypass straps (< 0.15 Ohm each; 0.120 Ohm measured) bridge every damped skin to the frame, achieving 0.200 Ohm (< 1.0 Ohm) total ESD continuity.
+- Verified 3D FEA & Modal Settle: Two-level C3D10 FEA confirms LC2 DeflZ = 1.0890 um (<= 2.0 um), camera Abbe tilt <= 2.03 urad (0.2230 um at WD = 110 mm), LC3 peak dT = 3.27 degC (< 5.0 degC) with symmetric lateral thermal cancellation (C3 dX = 0.818 um vs C1 dX = 0.820 um -> 0.002 um differential), LC4 modal fn1 = 522.8 Hz, fn2 = 725.5 Hz, fn3 = 1083.1 Hz, and transient settling ts = 2.95-10.10 ms (< 50 ms to +/- 0.10 um band).
+
+## 2.4 Stage C4: Circular Axisymmetric Thermal Isolation Stage (WOLFF3D_C4_CONCEPT_B Rev B)
+- Geometry & Material: Monolithic 3-point axisymmetric radial Ti-6Al-4V Gr5 blade bipod (3x 1.0 x 16.0 x 32.0 mm radial blades oriented at 0, 120, and 240 deg, R = 3.0 mm root fillets, 28.0 mm air gap) decoupling a circular 75W25Cu (CuW) heater disk (DIA 90.0 x 15.0 mm, lapped Ra <= 0.4 um, PARALLELISM 0.010 | A) from an Al 6061-T651 datum baseplate (300 x 300 x 25 mm, bare 0.015 mm ENP + 6x bare ESD pads). Independent top and bottom M6x1.0 A2-70 / 316L SHCS fasteners on the 25 x 25 mm grid eliminate continuous hot-to-cold stainless through-bolts, while Inconel 718 Belleville disc springs (SDS 12.5 x 6.2 x 0.75 mm, 2Px4S stack) retain 93.6%-94.7% clamp preload at 200 degC.
+- Radiation & Convective Plume Control: Two floating vented circular radiation shields (DIA 82.0 x 1.0 mm, Al 6061-T6 with bright 0.015 mm ENP, emissivity eps = 0.07, zero anodize) suppress radiative transfer across the 28 mm air gap. Above the heater, a concentric circular convective plume baffle skirt (ID 104.0 / OD 106.0 x 29.0 mm, t = 1.0 mm, Al 6061-T6 with bright 0.015 mm ENP, eps = 0.07, 12.0 mm lip above wafer plane, 35.691 mm FOV clearance) stabilizes buoyant airflow, cutting 200 degC Edlen refractive-index optical drift by -85.0% from 1.7965 um (unbaffled) to 0.2695 um (2.4500 urad at WD = 110 mm, <= 0.50 um PASS).
+- Verified 3D FEA & ESD: CalculiX C3D10 coupled thermo-mechanical FEA confirms LC1 deflection = 0.9246 um, symmetric modal pair fn1 = 394.12 Hz / fn2 = 394.39 Hz (0.07% X/Y symmetry), LC3 baseplate peak dT = 2.220 degC (mean 2.068 degC < 5.0 degC), heater Z-drift = 54.57 um, LC4 blade Yield SF = 16.99, Goodman 10^7-cycle SF = 12.29, and direct 0.2111 Ohm (< 1.0 Ohm) ESD continuity across the three parallel Ti-6Al-4V blades.
+
+## 2.5 Stage C5: Coplanar Radial-Folded Double-Compound Elliptical Flexure Head (WOLFF3D_C5_CONCEPT_B Rev A)
+- Geometry & Material: Monolithic 17-4PH H900 (AMS 5643, aged 482 degC) tip-tilt-Z flexure head, 80.0 x 80.0 x 25.0 mm envelope, 0.612 kg CAD mass, bolted to a 75 x 75 mm Stage C3 flange on the 25.0 x 25.0 mm grid (4x cross-vented blind M6 + 2x DIA 6 H7 Datums B/C, DIA 1.50 mm thru-vents, zero Helicoils). Six symmetric folded branches (3 pairs at 120 deg) nest outer branches (r = 26.0..33.0 mm) and inner return branches (r = 18.4..25.4 mm) coplanarly in the exact same Z-planes with 18 mm outer anchor buttresses, using elliptical-blended compliant webs (a_x = 6.0 mm, b_y = 2.5 mm, b = 12.0 mm, L_arm = 15.0 mm, R_min = 3.00 mm).
+- Central Optical Bore & Mechanical Bonding Hard-Stop Collar: Coaxial central bore ID 28.0 mm maintains 2.000 mm radial clearance around the R_cone = 12.0 mm optical FOV cone. An integrated central annular hard-stop collar (ID 28.0 / OD 36.0 mm, 402.1 mm^2 area, 0.1500 mm axial gap) engages at F_touchdown = 142.0 N (k_Z = 2830.3 N/mm, F@0.15mm = 424.5 N < 500 N) to shunt excess 500 N bonding force directly into the Stage C3 mounting flange (0.89 MPa analytical bearing stress; RFz = 71.5 N and buckling load factor BLF = 974.9 in 3D FEA).
+- Wire-EDM Pre-EP Offset & Recast Removal: Flexure branches are cut with 0.25 mm brass wire (1 rough + 3 skim passes, Ra <= 0.4 um) at oversized pre-electropolish stock thickness t_pre_ep = 0.940 mm (+0.040 mm offset), followed by mandatory 20 +/- 5 um/surface electropolish or chemical etch recast removal to land at t_final = 0.900 +/- 0.015 mm (0.885-0.915 mm >= 0.80 mm floor), verified at 400x magnification on a heat-lot matched witness coupon (W3D-C5-005). Zero ENP or anodize is applied, yielding 0.130 Ohm (< 1.0 Ohm) passivated ESD continuity and direct 6.000-6.012 mm DIA 6 H7 dowel bores.
+- Verified 3D FEA: Two-level C3D10 FEA (1.54% mesh convergence) confirms LC2 DeflLat = 1.6599 um (<= 2.0 um, k_xy = 48.19 N/um), parasitic XY shift = 0.0905 um (< 0.50 um), SF_y = 4.96, LC4 fn1 = 742.29 Hz (> 300 Hz), and >10^7-cycle Goodman/Soderberg SF = 2.25 / 2.18 at 20 degC and 2.16 / 2.08 at 200 degC.
+
+# PART 3: SYSTEM 6-DOF ERROR BUDGET, DUAL-CMM ENP PROTOCOL & FTO DIFFERENTIATION
+
+## 3.1 System 6-DOF Closed-Loop Error Budget (N = 10,000 Monte Carlo)
+- Deterministic / Servo-Calibrated Offsets: Net kinematic Z gap closure at 200 degC = +59.3736 um (wafer-side +56.7936 um minus upper-path -2.5800 um, absorbed within 39.58% of Stage C5's 150 um compliance travel); C1/C3 common-mode lateral thermal differential = 0.0020 um.
+- Post-Calibration Closed-Loop Residual (10% LC2 force scatter, <= 2.0 um target): 2D radial lateral placement dR_XY mean = 0.1954 um, 99.7% (3-sigma) = 0.5319 um (100.00% yield <= 2.0 um); vertical dZ 99.7% = 1.5914 um (99.99% yield <= 2.0 um). Force-triggered Z-touchdown homing and Stage C2 elastic compliance feedforward (<= 25% bond-force scatter) are required.
+
+## 3.2 Mandatory Dual-CMM ENP Metrology & ATP-01..ATP-05 Protocol
+- Checkpoint 1 (Pre-Plate CMM / Wire-EDM): Verify DIA 6 H7 pre-plate CNC bores (6.0345-6.0375 mm on C2/C3; 6.0300-6.0420 mm nominal on C1/C4) and Stage C5 pre-EP web thickness (0.940 mm) prior to plating or electropolishing.
+- Checkpoint 2 (Post-Plate / Post-EP CMM + XRF + 400x): Verify 0.015 +/- 0.002 mm/surface ENP via XRF witness coupon, post-plate DIA 6 H7 bores (6.000-6.012 mm), post-ENP lapped Datum A flatness (FLATNESS 0.005 | A), Stage C5 t_final = 0.900 +/- 0.015 mm with 0.0 um residual recast at 400x, and 4-wire Kelvin ESD continuity < 1.0 Ohm across all stages.
+
+## 3.3 FTO Prior-Art Differentiation Summary
+| Subsystem | Disclosed Architecture (DL-2026-R048) | Differentiated Conventional / Prior-Art Approaches |
+| :--- | :--- | :--- |
+| Stage C4 Thermal Isolation | 3-point radial Ti-6Al-4V blade bipod with decoupled M6 flanges, Inconel 718 Belleville stack, dual vented bright-ENP shields, and circular ID 104 / OD 106 mm ENP plume baffle skirt (-85.0% Edlen drift to 0.2695 um, dT_peak = 2.220 degC) | Straight through-bolted tubular standoffs (12.16 degC rise, bolt yield), unbaffled heaters (1.7965 um optical drift), or insulative ceramic mounts lacking < 1.0 Ohm ESD paths |
+| Stage C3 Portal & Damping | Symmetric twin-pillar Al 7075-T651 A-frame portal on 25 x 25 mm grid with Kapton/PTFE-sealed 3M ISD 112 / F9460PC CLD skins bridged by 4x dual Ti/Cu-Ni ESD bypass straps (ts = 2.95-10.10 ms, 0.200 Ohm) | Open-arm cantilevers (6.5-7.6 um LC2 deflection, 57-65 urad Abbe tilt), undamped frames (93.5-162.8 ms ring-down), or unbridged viscoelastic layers |
+| Stage C5 Flexure Head | Monolithic 17-4PH H900 coplanar radial-folded 6-branch elliptical flexure head with coaxial ID 28 / OD 36 mm 0.15 mm hard-stop collar and t_pre_ep = 0.940 mm -> 0.900 mm EP recast removal | Vertically offset folded decks (26.52 um scrub rocking), Cardan gimbals (fatigue/modal fail), Invar 36 cartwheels (yield & Curie CTE jump), or un-etched Wire-EDM flexures |
+
+# PART 4: DEFENSIVE PRIOR-ART DISCLOSURE STATEMENT
+This technical specification (DL-2026-R048 / ENG-SPEC-TODAB-C1-C5-REV-A) is published to establish an enabling public prior-art record and global freedom to operate under 35 U.S.C. 102(a)(1), EPC Article 54, and corresponding international statutory provisions. All mechanical topologies, dimensional relationships, surface treatments, and metrology hold points disclosed herein are dedicated to the public defensive record.
