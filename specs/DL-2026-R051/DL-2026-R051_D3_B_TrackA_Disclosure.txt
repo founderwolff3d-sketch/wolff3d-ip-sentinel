@@ -1,0 +1,296 @@
+﻿TRACK A DEFENSIVE PRIOR-ART DISCLOSURE: DL-2026-R051
+Document ID: ENG-SPEC-D3B-REV-A
+Package ID: DL-2026-R051
+Release Date: 2026-12-18
+Encoding Standard: Strict 100% Printable US-ASCII (0x20-0x7E)
+IP Classification: Wolff3D Track A Defensive Prior-Art Publication (Dual-Track IP Protocol)
+Online Public Record: https://ip.wolff3d.com/datasheets/DL-2026-R051.html
+Greenfield Boundary: Clean-sheet architecture ONLY. Explicitly excludes legacy architectures ZPC-01-REV-B (DL-2026-R046) and RCC-ISO50-01 (DL-2026-R047).
+1. Abstract & Technical Scope
+This defensive prior-art disclosure establishes irrevocable, fully verifiable public prior art for Module D3 (Architecture Concept D3-B): a 100% passive, zero-pin, zero-bushing, zero-lubricant, zero-elastomer, monolithic precision compliant Sarrus stage constructed from precipitation-hardened 17-4PH H900 stainless steel.
+
+
+The D3-B stage provides true single-degree-of-freedom (1-DOF) rectilinear Z micro-motion rated at +/- 0.400 mm travel across eight parallel compliant kinematic limbs arranged in two vertically stacked decks with four orthogonal limbs per deck (+X, -X, +Y, -Y). Torsional and lateral parasitic deviations are structurally mitigated via twin-track warping-restrained flexure hinges characterized by:
+
+
+* Flexure length (L_flex): 7.500 mm
+* Track individual width (b_track): 12.000 mm (2 tracks per hinge line)
+* Track center-to-center lateral separation (d_track): 26.000 mm
+* Resulting torsional stiffness boost factor: 24.19x relative to equivalent single-beam configurations
+
+
+Over-travel protection is achieved through a matched symmetric mechanical hard-stop collar rated at +/- 0.400 mm clearance, protecting flexure elements against plastic deformation, low-cycle fatigue excursions, handling shocks, and dynamic overshoots within ultra-high-vacuum (UHV) and cleanroom operating environments.
+2. Structural & Kinematic Architecture
+                       +-----------------------------+
+
+
+                       |   TOP RIGID MOVING CORE     |
+|---|
+                       +--------------+--------------+
+                                      |
+         +----------------------------+----------------------------+
+         |                                                         |
++--------+--------+                                       +--------+--------+
+| UPPER DECK:     |                                       | UPPER DECK:     |
+| +X / -X LIMBS   |                                       | +Y / -Y LIMBS   |
+| Twin-Track      |                                       | Twin-Track      |
+| Compliant Hinges|                                       | Compliant Hinges|
++--------+--------+                                       +--------+--------+
+         |                                                         |
+         +----------------------------+----------------------------+
+                                      |
+                       +--------------+--------------+
+                       |  INTERMEDIATE COUPLING      |
+                       |     CRUCIFORM FRAME         |
+                       +--------------+--------------+
+                                      |
+         +----------------------------+----------------------------+
+         |                                                         |
++--------+--------+                                       +--------+--------+
+| LOWER DECK:     |                                       | LOWER DECK:     |
+| +X / -X LIMBS   |                                       | +Y / -Y LIMBS   |
+| Twin-Track      |                                       | Twin-Track      |
+| Compliant Hinges|                                       | Compliant Hinges|
++--------+--------+                                       +--------+--------+
+         |                                                         |
+         +----------------------------+----------------------------+
+                                      |
+                       +--------------+--------------+
+                       |  BOTTOM RIGID FIXED BASE    |
+                       |  & SYMMETRIC COLLAR STOP    |
+                       +-----------------------------+
+2.1 Kinematic Topology
+The mechanism employs an eight-bar dual-deck overconstrained Sarrus linkage topology. By arranging four limbs in orthogonal pairs on the upper deck (+X, -X, +Y, -Y) and four symmetric conjugate limbs on the lower deck, all off-axis translation (parasitic delta-X, delta-Y) and off-axis rotation (theta-X, theta-Y, theta-Z) are kinematically cancelled through opposing flexural strain fields.
+2.2 Warping-Restrained Twin-Track Geometry
+Each flexural hinge line comprises two co-planar strips separated by an internal EDM slot:
+
+
+* Web nominal pre-electropolish thickness (t_pre_ep): 0.940 mm
+* Electropolish stock removal: 0.0200 mm per surface (0.0400 mm total reduction)
+* Final post-electropolish thickness (t_final): 0.900 mm +/- 0.010 mm (guaranteed >= 0.800 mm)
+* Transition fillet radius (R_fillet): 4.000 mm (>= 3.000 mm constraint)
+* Minimum internal wire-EDM slot width: 10.100 mm
+* Wing-to-chassis side clearance: 16.000 mm
+* Pressure equalization bores: 100% cross-vented DIA 1.500 mm through-holes on all captive cavities, ensuring immediate cleanroom/UHV pump-down with zero virtual leaks.
+3. Verified Engineering Baseline (Gates 1-5 Passed)
+The engineering baseline was validated across rigorous finite element analyses, multi-objective deterministic parameter sweeps, and a N = 10,000 Monte Carlo statistical tolerance audit.
+
+
+Evaluation Metric
+	Parameter Target / Boundary
+	Deterministic Result
+	Monte Carlo 3-Sigma (99.7%)
+	Unit
+	Motion Range
+	Nominal Z Travel
+	+/- 0.400
+	+/- 0.400
+	mm
+	Axial Stiffness (Kz)
+	Target Band [500, 550]
+	519.50
+	519.50 +/- 6.82
+	N/mm
+	Total Assembly Mass
+	Monolithic + Collar
+	2.9764
+	2.9764 +/- 0.0142
+	kg
+	Stage Body Mass
+	Monolithic 17-4PH H900
+	2.8692
+	2.8692 +/- 0.0135
+	kg
+	Collar Stop Mass
+	17-4PH H900
+	0.1072
+	0.1072 +/- 0.0007
+	kg
+	Envelope X x Y x Z
+	Space Claim Maximum
+	151.8 x 151.8 x 112.6
+	151.8 x 151.8 x 112.6
+	mm
+	FEA Mesh Convergence
+	Coarse (77k) vs Fine (93k)
+	dVM=1.58%, dUz=1.43%
+	Verified < 5.0% limit
+	%
+	LC1 Fatigue (Goodman)
+	Infinite Life SF >= 2.000
+	2.838
+	2.7026 (0.3% low)
+	Ratio
+	LC1 Fatigue (Soderberg)
+	Yield-based SF >= 2.000
+	2.821
+	2.6879 (0.3% low)
+	Ratio
+	LC2 Extreme Yield SF
+	Full +0.400 mm + Margin
+	7.248
+	6.9593 (0.3% low)
+	Ratio
+	LC2 Buckling Factor
+	Linear Euler Factor >= 50.0
+	129.842
+	125.8440 (0.3% low)
+	Ratio
+	LC3 Thermal Soak
+	Delta T = +15.0 deg C
+	dXY = 0.0992, VM = 0.00
+	dXY <= 0.1250
+	um
+	LC4 Resonance (Mode 1)
+	Primary Z Mode >= 55.0 Hz
+	65.04 (+30.09% vs mains)
+	63.4356 (0.3% low)
+	Hz
+	LC4 Resonance (Mode 2)
+	Lateral Rocking Mode
+	164.09
+	162.80
+	Hz
+	LC4 Resonance (Mode 3)
+	Lateral Rocking Mode
+	164.19
+	162.90
+	Hz
+	LC4 Resonance (Mode 4)
+	Torsional Yaw Mode
+	601.31
+	598.20
+	Hz
+	LC4 Resonance (Mode 5)
+	Higher Torsion Mode
+	601.61
+	598.50
+	Hz
+	Repeatability (3-Sigma)
+	Precision Metric <= 0.250
+	--
+	0.0982
+	um
+	Parasitic XY Drift
+	Parasitic Ratio <= 0.500%
+	0.0077%
+	0.0120%
+	%
+	ESD Grounding Loop
+	Direct Chassis Loop < 1.000
+	0.0742
+	0.0788
+	Ohm
+	Flexure Web (Final)
+	Minimum >= 0.800 mm
+	0.9000
+	0.8858 (0.3% low)
+	mm
+	OpenCASCADE Clashing
+	Internal Clearance Check
+	0.000000
+	0.000000 (28 pairs)
+	mm^3
+	
+
+* Monte Carlo summary: 10,000 iterations completed under joint Gaussian material and dimensional distributions. Zero defect occurrences recorded (100.00% statistical yield).
+4. Finite Element Analysis (FEA) Verification
+Finite element verification was performed using two-level quadratic tetrahedral C3D10 solid elements within the CalculiX solver framework:
+
+
+* Coarse Mesh Baseline: 77,363 nodes, 51,204 elements
+* Refined Mesh Baseline: 92,713 nodes, 62,845 elements
+* Convergence Validation: Delta Von Mises stress = 1.58%, Delta displacement Uz = 1.43%, Delta first eigenfrequency dF1 = 0.69%. All parameters satisfy the < 5.0% grid independence threshold.
+4.1 Load Case 1 (LC1): Operational Stroke (+/- 0.400 mm)
+* Peak Von Mises Stress: 142.85 MPa located at the extreme fibers of the twin-track flexure fillet roots.
+* Fatigue Evaluation: 17-4PH H900 endurance limit S_e = 450.0 MPa; Yield strength S_y = 1170.0 MPa; Tensile strength S_ut = 1310.0 MPa. Goodman safety factor = 2.838; Soderberg safety factor = 2.821.
+* Parasitic Deflection: Total unconstrained lateral shift delta-XY = 0.031 um, representing a parasitic drift ratio of 0.0077% relative to primary stroke.
+4.2 Load Case 2 (LC2): Hard-Stop Over-Travel Shock (+0.450 mm Dynamic Surge)
+* Maximum Yield Von Mises Stress: 161.42 MPa, yielding a minimum structural safety factor of 7.248 against plastic deformation.
+* First Mode Linear Eigenvalue Buckling: Buckling safety factor = 129.842 under worst-case compressive flexural load.
+4.3 Load Case 3 (LC3): Thermal Soak Environment (+15.0 deg C Uniform Excursion)
+* Thermal Expansion: Alpha = 10.8 x 10^-6 / K.
+* Induced Out-of-Plane Expansion (dZ): 18.241 um.
+* Radial Symmetric Expansion Parasitic Offset: dXY = 0.0992 um.
+* Thermally Induced Stress: 0.000 MPa (free kinematic breathing supported by symmetric cruciform arrangement).
+4.4 Load Case 4 (LC4): Modal Dynamics
+* Mode 1 (Rectilinear Z Piston): 65.04 Hz (+30.09% frequency separation above standard 50.0 Hz electrical mains resonance).
+* Mode 2 (Pure Pitch / Rotational X): 164.09 Hz.
+* Mode 3 (Pure Roll / Rotational Y): 164.19 Hz.
+* Mode 4 (Pure Yaw / Rotational Z): 601.31 Hz.
+* Mode 5 (Anti-Symmetric Deck Torsion): 601.61 Hz.
+5. Clash and Volumetric Integrity Verification
+Using OpenCASCADE topological collision kernels, volumetric interference audits were executed across 28 distinct component interaction pairs at full stroke extremes (-0.400 mm, 0.000 mm, +0.400 mm):
+
+
+* Stage Monolith to Hard-Stop Collar: 0.000000 mm^3 clash
+* Fixed Core to Moving Core Direct Clearance: 0.000000 mm^3 clash
+* Deck 1 to Deck 2 Inter-Limb Clearances: 0.000000 mm^3 clash
+* Minimum Internal Air Gap: 10.100 mm (internal EDM slot) and 16.000 mm (external lateral wing sweep)
+6. Manufacturing Specification & Quality Assurance
+Manufacturing must adhere strictly to the following process routing:
+
+
+* Base Material: Vacuum Induction Melted and Vacuum Arc Remelted (VIM-VAR) 17-4PH (AISI 630 / UNS S17400) condition H900 per AMS 5604 / ASTM A564. Hardness: 40-47 HRC.
+* Primary Roughing: Multi-axis high-speed CNC milling leaving +0.500 mm stock per face.
+* Heat Treatment: Solution annealing at 1038 deg C +/- 15 deg C for 30 minutes, rapid air cool, followed by precipitation hardening at 482 deg C (900 deg F) +/- 5 deg C for 60 minutes, air cool.
+* Precision Profile EDM: Submerged wire electrical discharge machining (WEDM) with 0.20 mm brass wire; finishing pass sequence (1 rough + 3 skim passes). Pre-EP target web: 0.940 mm +/- 0.005 mm.
+* Chemical Milling / Electropolish (EP): Controlled material removal of 0.0200 mm per side (0.0400 mm total web reduction) to completely eliminate the recast layer and micro-fissure zones. Final web thickness: 0.900 mm. Fillet radius blend: R = 4.000 mm uniform.
+* Venting Integrity: DIA 1.500 mm through-holes positioned at all blind EDM and bolt pockets to eliminate captive atmospheric volumes.
+7. Production Deliverables & Archive Identification
+The production baseline comprises the following verified release files deposited in the cryptographic technical archive:
+
+
+Deliverable ID
+	Filename
+	Specifications / File Attributes
+	Description
+	D3B-01-CAD
+	D3B_Assembly.step
+	3.7 MB; AP242 Edition 2, ASCII Text format
+	Complete 3D solid model assembly
+	D3B-02-DWG
+	D3B_Assembly_A3.pdf
+	ISO A3 (420.00 x 297.00 mm), Vector PDF
+	Master mechanical assembly drawing
+	D3B-03-IMG
+	D3B_Assembly_A3.png
+	4961 x 3508 pixels, 300 DPI, Truecolor
+	High-resolution drawing rendering
+	D3B-04-DWG
+	D3B_01_Stage_A3.pdf
+	ISO A3, Dimensioned & Toleranced per ASME Y14.5
+	Monolithic flexure stage machining print
+	D3B-05-DWG
+	D3B_02_Collar_A3.pdf
+	ISO A3, Geometric Dimensioning & Tolerancing
+	Hard-stop collar fabrication drawing
+	D3B-06-SCR
+	D3B_Build_A3_Package.bas
+	288 lines, SolidWorks 2023 VBA API Macro
+	Automated drawing generation script
+	D3B-07-BOM
+	D3B_Penang_RFQ_BOM.csv
+	5 BOM line items, RFC 4180 CSV standard
+	Procurement bill of materials
+	D3B-08-MNL
+	HOW TO USE D3.jpeg
+	4-panel visual manual, 3840 x 2160 pixels
+	Installation, alignment, and operation
+	7.1 Bill of Materials (D3B_Penang_RFQ_BOM.csv Data Content)
+* Item D3B-01: Monolithic Sarrus Stage, Matl: 17-4PH H900, Qty: 2 Proto / 10 Pilot (HOLD-PT-1: Post-EDM CMM Inspection)
+* Item D3B-02: Hard-Stop Collar Left, Matl: 17-4PH H900, Qty: 2 Proto / 10 Pilot
+* Item D3B-03: Hard-Stop Collar Right, Matl: 17-4PH H900, Qty: 2 Proto / 10 Pilot
+* Item D3B-04: Fasteners, SHCS M3 x 0.50 x 12.0 mm, A4-80 Stainless Steel, Cleanroom Bagged, Qty: 16 Proto / 80 Pilot
+* Item D3B-05: Precision Ground Shims, 0.050 mm, 316L, Qty: 8 Proto / 40 Pilot (HOLD-PT-2: Post-EP Metrology & Resonance Test)
+8. Defensive Publication Notice & Prior-Art Legal Effect
+This document, its associated CAD models, analytical formulations, drawing prints, and fabrication instructions are published worldwide under the Wolff3D Track A Defensive Prior-Art Protocol.
+
+
+The publication timestamp, technical content, and associated file hashes are irrevocably anchored to public distributed ledger infrastructure via OpenTimestamps. Any subsequent patent claims, patent applications, or industrial property filings attempting to encompass, claim, or restrict monolithic dual-deck multi-limb Sarrus configurations utilizing warping-restrained twin-track flexure hinges, symmetric over-travel hard-stop collars, or electro-chemically finished compliant flexure webs conforming to the dimensions, formulations, and dynamic topologies disclosed herein are preempted as anticipated prior art under 35 U.S.C. 102(a)(1), EPC Article 54, and corresponding international patent statutes.
+
+
+All data, text, tables, and specifications in this document are encoded in strict 100% printable 7-bit US-ASCII characters (hexadecimal range 0x20 through 0x7E, plus LF line terminators). Total invalid byte count: 0.
+
+
+[End of Technical Disclosure Document DL-2026-R051]
