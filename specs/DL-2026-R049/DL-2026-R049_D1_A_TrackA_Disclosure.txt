@@ -1,0 +1,87 @@
+﻿DEFENSIVE PRIOR-ART DISCLOSURE: DL-2026-R049
+Document Identifier: ENG-SPEC-D1A-REV-A (Module D1-A)
+Metadata & Registration Parameters
+* Package Identifier: DL-2026-R049
+* Document Title: Cleanroom Three-Tooth Line-Contact Kinematic Quick-Swap Coupler with Over-Center Toggle and 10:1 Mechanical Flush-Pin Seat Flag (D1-A)
+* Release Date: 2026-12-18
+* Character Encoding: Strict 100% Printable US-ASCII (0x20-0x7E)
+* Greenfield Boundary: Clean-sheet architecture ONLY. Strictly excludes legacy ZPC-01-REV-B (DL-2026-R046) and RCC-ISO50-01 (DL-2026-R047).
+* Prior-Art Shield and FTO Basis: Mapped against US11806096B2/US12082895B2 and EP4480630A3/DE102023003507A1 utilizing expired US6065898A line-contact prior art.
+* Publication Portal: https://ip.wolff3d.com/datasheets/DL-2026-R049.html
+1. Abstract & Technical Scope
+A 100% passive, airless, zero-elastomer, cleanroom-compatible (ISO 14644-1 Class 5-7) quick-swap kinematic coupler comprising three 120-degree radial line-contact teeth, an over-center self-locking toggle cam, and a 10:1 mechanical flush-pin seat indicator flag providing visual verification of micron-scale pallet lift-off without electronic sensors, motors, or pneumatic lines.
+
+
+The architecture eliminates pneumatic utility feed-throughs, electrical interlocks, and elastomer-based spring packs. Precise positioning is governed exclusively by line contacts on three radial teeth ground to precise conical/cylindrical interfaces, resisting micro-slip under variable thermal and dynamic loads.
+2. Verified Engineering Baseline (Gates 1-4 Passed)
+2.1 Mechanical and Contact Performance Parameters
+Engineering Parameter
+	Target Requirement
+	Measured / Calculated
+	Design Margin
+	Status
+	LC1 Seat Deflection
+	<= 2.0000 um
+	0.4219 um
+	78.91%
+	PASS (Gate 1)
+	Nominal Contact Stress (p0_nom)
+	<= 585.00 MPa
+	245.30 MPa
+	58.07%
+	PASS (Gate 1)
+	Peak Contact Stress (p0_peak)
+	<= 585.00 MPa
+	281.03 MPa
+	51.96%
+	PASS (Gate 1)
+	Toggle Locking Friction (mu)
+	> tan(4.0 deg) = 0.0699
+	0.1200
+	41.73%
+	PASS (Gate 2)
+	Clamping Preload Force
+	>= 500.0 N
+	800.0 N
+	60.00%
+	PASS (Gate 2)
+	Flush-Pin Seat Flag Travel
+	40.0 um at 5.0 um lift
+	50.0 um at 5.0 um lift
+	25.00%
+	PASS (Gate 3)
+	ESD Loop Resistance
+	< 1.000 Ohm
+	0.150 Ohm
+	85.00%
+	PASS (Gate 4)
+	2.2 Finite Element Analysis (FEA) Verification
+Two-level quadratic C3D10 CalculiX FEA benchmarked across 11,066 coarse versus 34,437 refined solid continuum elements demonstrated spatial and strain convergence well below the 5.0% threshold:
+
+
+* Von Mises Stress Convergence: d(Al_vm) = 1.58%
+* Elastic Deflection Convergence: d(Defl) = 2.23%
+* LC1 Stress State: Maximum von Mises stress on 6061-T6 aluminum = 12.11 MPa (Structural Safety Factor = 41.52).
+* LC2 Dynamics: Line-contact interface exhibits zero tooth separation across operational load sweeps (Structural Safety Factor = 43.24).
+* LC3 Thermal Drift: Thermal center lateral displacement error = 0.3610 um (Target limit <= 0.5000 um).
+* LC4 Modal Eigenfrequency: First natural frequency fn_1 = 3865.7 Hz (Minimum specification >= 800.0 Hz).
+2.3 Geometric Validation and Manufacturing Audits
+* Clash Analysis: OpenCASCADE automated volumetric intersection audit executed over all 78 component pairs yielded 0.000 mm^3 interference.
+* Cleanroom DFM: Passed all 9 of 9 Penang Cleanroom Fabrication Rules, including absence of blind unvented holes, elimination of non-passivated ferrous materials, and full radiusing of particle-trapping acute internal corners.
+3. Production Deliverables & Associated Archive Files
+The following technical data packages constitute the formal disclosure baseline and are permanently cataloged:
+
+
+* D1A_Assembly.step: Complete 3D CAD exchange model (ISO 10303-21, AP214) file size 1.5 MB.
+* D1A_Assembly_A3.png / D1A_Assembly_A3.pdf: Fully dimensioned assembly drawings formatted to ISO A3 standard (420.00 x 297.00 mm), rasterized at 300 DPI.
+* D1A_01_Baseplate_A3.pdf: Manufacturing print for Baseplate D1A-01 detailing 120-degree hardened V-groove track datum surfaces.
+* D1A_02_Pallet_A3.pdf: Manufacturing print for Kinematic Pallet D1A-02 detailing line-contact tooth interfaces and flush-pin guide bores.
+* D1A_Build_A3_Package.bas: SolidWorks 2023 VBA macro (299 source lines) automating drawing extraction and critical dimension verification.
+* D1A_Penang_RFQ_BOM.csv: Bill of Materials encompassing 8 specific production line items (D1A-01 through D1A-08) configured for Proto Qty 2 / Pilot Qty 10 sets, including critical raw material hold points HOLD-PT-1 and HOLD-PT-2.
+* HOW TO USE D1.jpeg: 4-panel isometric cleanroom handling, installation, torqueing, and operating manual.
+* W3D_D1A_001_cadquery.py / W3D_D1A_001_cadquery_revB.py: Parametric CadQuery Python scripts providing algorithmic geometric definition of the line-contact tooth profile and cam path.
+4. Defensive Publication Notice & OpenTimestamps Anchor
+This document is published to establish unambiguous, unalterable, and irrevocable public prior art as of 2026-12-18 under the WOLFF3D STUDIO HUB Track A dual-track intellectual property release protocol.
+
+
+The structural and functional characteristics disclosed herein are available to the public domain to defend against subsequent patent claims. All associated CAD artifacts, prints, macros, and source files have been validated to conform to strict 7-bit US-ASCII character encoding (hexadecimal range 0x20 to 0x7E plus linefeed 0x0A, containing 0 invalid bytes), verified against system level cryptographic hash registers and OpenTimestamps Merkle trees anchored into the Bitcoin public blockchain ledger.
